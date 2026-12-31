@@ -22,14 +22,16 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-200 border-b-2 border-[#111111] ${
-        scrolled ? 'bg-[#F4F4F0]/95 backdrop-blur-sm' : 'bg-[#F4F4F0]'
+      className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
+        scrolled
+          ? 'bg-[#16171A]/94 backdrop-blur-md border-[#30343D]'
+          : 'bg-[#16171A] border-[#252830]'
       }`}
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <a
           href="#beranda"
-          className="font-display text-[17px] sm:text-lg font-extrabold tracking-tight text-[#111111] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+          className="font-display text-[17px] sm:text-lg font-bold tracking-tight text-[#F1F2F4] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
         >
           {DEVELOPER_PROFILE.name}
         </a>
@@ -39,7 +41,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="brutal-link text-sm font-semibold text-[#111111] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]"
+              className="deck-nav-link text-sm font-medium text-[#B0B5C0] hover:text-[#F1F2F4] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
             >
               {link.label}
             </a>
@@ -49,7 +51,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#kontak"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-[#111111] bg-[#CCFF00] border-2 border-[#111111] brutal-btn whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2 text-sm font-bold rounded-[6px] synth-key-orange whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5E1A]"
           >
             Hubungi Saya
           </a>
@@ -59,7 +61,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             aria-expanded={menuOpen}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 bg-white border-2 border-[#111111] brutal-shadow-sm text-[#111111] active:translate-x-[2px] active:translate-y-[2px] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[6px] synth-key focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5E1A]"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -67,14 +69,14 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t-2 border-[#111111] bg-white">
+        <div className="md:hidden border-t border-[#2E323B] bg-[#1A1C21]">
           <nav aria-label="Navigasi seluler" className="mx-auto max-w-[1280px] px-5 py-4 flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3.5 text-base font-bold text-[#111111] border-b border-[#111111]/15 last:border-b-0 whitespace-nowrap"
+                className="py-3.5 text-base font-semibold text-[#F1F2F4] border-b border-[#2A2D35] last:border-b-0 whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -82,7 +84,7 @@ export function Navbar() {
             <a
               href="#kontak"
               onClick={() => setMenuOpen(false)}
-              className="mt-4 inline-flex items-center justify-center w-full py-3 px-4 text-sm font-bold text-[#111111] bg-[#CCFF00] border-2 border-[#111111] brutal-shadow-sm"
+              className="mt-4 inline-flex items-center justify-center w-full py-3 px-4 text-sm font-bold rounded-[6px] synth-key-orange"
             >
               Hubungi Saya
             </a>
