@@ -24,8 +24,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#E6E8EC]/94 dark:bg-[#16171A]/94 backdrop-blur-md border-[#C2C8D2] dark:border-[#30343D]'
-          : 'bg-[#E6E8EC] dark:bg-[#16171A] border-[#D0D5DE] dark:border-[#252830]'
+          ? 'bg-[#E6E8EC]/94 dark:bg-[#141518]/94 backdrop-blur-md border-[#C2C8D2] dark:border-[#30343D]'
+          : 'bg-[#E6E8EC] dark:bg-[#141518] border-[#D0D5DE] dark:border-[#24272F]'
       }`}
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
@@ -69,7 +69,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-[#C5CBD4] dark:border-[#2E323B] bg-[#F2F3F6] dark:bg-[#1A1C21]">
+        <div className="md:hidden border-t border-[#C5CBD4] dark:border-[#2E323B] bg-[#F2F3F6] dark:bg-[#191B20]">
           <nav aria-label="Navigasi seluler" className="mx-auto max-w-[1280px] px-5 py-4 flex flex-col">
             {NAV_LINKS.map((link) => (
               <a

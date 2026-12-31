@@ -119,13 +119,15 @@ export function ContactSection() {
   return (
     <section
       id="kontak"
-      className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#2A2D35] bg-[#E6E8EC] dark:bg-[#16171A]"
+      className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#2A2D35] bg-[#E6E8EC] dark:bg-[#141518]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Contact specification module */}
           <div className="lg:col-span-5 deck-panel rounded-xl p-7 sm:p-9 flex flex-col justify-between gap-10">
-            <div className="space-y-4">
+            <span className="deck-bolt absolute top-3.5 left-3.5" aria-hidden="true" />
+            <span className="deck-bolt absolute top-3.5 right-3.5" aria-hidden="true" />
+
+            <div className="space-y-4 pt-2">
               <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF7A40]">
                 05. Kontak &amp; Kolaborasi
               </p>
@@ -202,14 +204,16 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Interactive form module */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <form
               onSubmit={handleSubmit}
               noValidate
               className="deck-panel rounded-xl p-7 sm:p-9 space-y-5 flex-1"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <span className="deck-bolt absolute top-3.5 left-3.5" aria-hidden="true" />
+              <span className="deck-bolt absolute top-3.5 right-3.5" aria-hidden="true" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-name"
@@ -299,7 +303,7 @@ export function ContactSection() {
               {submitted && (
                 <div
                   role="status"
-                  className="flex items-center gap-3 p-3.5 rounded-[6px] bg-[#FFF1EA] dark:bg-[#231914] border border-[#FF5E1A]/50 text-sm text-[#14161B] dark:text-[#F1F2F4]"
+                  className="flex items-center gap-3 p-3.5 rounded-[6px] bg-[#FFF1EA] dark:bg-[#231813] border border-[#FF5E1A]/50 text-sm text-[#14161B] dark:text-[#F1F2F4]"
                 >
                   <span className="led-orange shrink-0" aria-hidden="true" />
                   <span>

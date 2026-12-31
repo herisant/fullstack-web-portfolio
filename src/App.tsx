@@ -17,6 +17,7 @@ import {
 } from './data/portfolio';
 
 const CATEGORIES: ProjectCategory[] = ['Semua', 'Fullstack', 'Frontend', 'Backend & API'];
+const METRIC_LEVELS = [5, 4, 5, 3];
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Semua');
@@ -32,17 +33,22 @@ export default function App() {
   return (
     <div
       id="beranda"
-      className="min-h-screen bg-[#E6E8EC] dark:bg-[#16171A] text-[#14161B] dark:text-[#F1F2F4]"
+      className="min-h-screen bg-[#E6E8EC] dark:bg-[#141518] text-[#14161B] dark:text-[#F1F2F4]"
     >
       <Navbar />
 
       <main>
-        {/* Split-Screen Instrument Deck Hero */}
+        {/* Split-Screen Cockpit Deck Hero */}
         <section className="pt-8 pb-14 md:pt-12 md:pb-20">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-7 deck-panel rounded-xl p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <span className="deck-bolt absolute top-3.5 left-3.5" aria-hidden="true" />
+                <span className="deck-bolt absolute top-3.5 right-3.5" aria-hidden="true" />
+                <span className="deck-bolt absolute bottom-3.5 left-3.5" aria-hidden="true" />
+                <span className="deck-bolt absolute bottom-3.5 right-3.5" aria-hidden="true" />
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <p className="text-xs sm:text-sm font-mono text-[#5B616E] dark:text-[#9AA0AC]">
                     {DEVELOPER_PROFILE.role} <span aria-hidden="true">·</span>{' '}
                     {DEVELOPER_PROFILE.location}
@@ -62,7 +68,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+                <div className="flex flex-wrap items-center gap-4 pt-2 pb-1">
                   <a
                     href="#proyek"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-[6px] synth-key-orange whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5E1A]"
@@ -82,8 +88,8 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-5 flex">
-                <div className="group w-full min-h-[300px] aspect-[4/3] lg:aspect-auto lg:min-h-[430px] deck-panel rounded-xl p-2.5 flex">
-                  <div className="relative w-full h-full rounded-lg overflow-hidden bg-[#DCE0E6] dark:bg-[#121316] border border-[#C5CBD4] dark:border-[#2C3039]">
+                <div className="group w-full min-h-[300px] aspect-[4/3] lg:aspect-auto lg:min-h-[430px] deck-panel rounded-xl p-3 flex">
+                  <div className="relative w-full h-full rounded-lg overflow-hidden bg-[#DCE0E6] dark:bg-[#0F1013] border border-[#C5CBD4] dark:border-[#2C3039]">
                     {heroImgError ? (
                       <div className="w-full h-full bg-[#ECEEF2] dark:bg-[#1C1E23] flex items-center justify-center p-8 text-center">
                         <p className="font-display text-2xl font-bold text-[#14161B] dark:text-[#F1F2F4]">
@@ -107,36 +113,46 @@ export default function App() {
 
             {/* Full-Width Recessed Instrument Readout Strip */}
             <div className="deck-well rounded-xl grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
-              {KEY_METRICS.map((metric, idx) => (
-                <div
-                  key={metric.label}
-                  className={`p-5 sm:p-6 space-y-1.5 ${
-                    idx === 0
-                      ? 'border-b lg:border-b-0 border-r border-[#C4CAD4] dark:border-[#262932]'
-                      : idx === 1
-                        ? 'border-b lg:border-b-0 lg:border-r border-[#C4CAD4] dark:border-[#262932]'
-                        : idx === 2
-                          ? 'border-r border-[#C4CAD4] dark:border-[#262932]'
-                          : ''
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <p
-                      className={`font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
-                        idx === 0
-                          ? 'text-[#C93E00] dark:text-[#FF7A40]'
-                          : 'text-[#14161B] dark:text-[#F1F2F4]'
-                      }`}
-                    >
-                      {metric.value}
+              {KEY_METRICS.map((metric, idx) => {
+                const activeBars = METRIC_LEVELS[idx] ?? 4;
+                return (
+                  <div
+                    key={metric.label}
+                    className={`p-5 sm:p-6 space-y-2 ${
+                      idx === 0
+                        ? 'border-b lg:border-b-0 border-r border-[#C4CAD4] dark:border-[#252830]'
+                        : idx === 1
+                          ? 'border-b lg:border-b-0 lg:border-r border-[#C4CAD4] dark:border-[#252830]'
+                          : idx === 2
+                            ? 'border-r border-[#C4CAD4] dark:border-[#252830]'
+                            : ''
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p
+                        className={`font-display text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
+                          idx === 0
+                            ? 'text-[#C93E00] dark:text-[#FF7A40]'
+                            : 'text-[#14161B] dark:text-[#F1F2F4]'
+                        }`}
+                      >
+                        {metric.value}
+                      </p>
+                      <div className="hidden sm:flex items-center gap-1" aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((bar) => (
+                          <span
+                            key={bar}
+                            className={bar < activeBars ? 'tick-on' : 'tick-off'}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-xs font-mono text-[#525866] dark:text-[#8C929E]">
+                      {metric.label}
                     </p>
-                    {idx === 0 && <span className="led-orange shrink-0" aria-hidden="true" />}
                   </div>
-                  <p className="text-xs font-mono text-[#525866] dark:text-[#8C929E]">
-                    {metric.label}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -144,13 +160,13 @@ export default function App() {
         {/* Tentang Saya */}
         <section
           id="tentang"
-          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#262932] bg-[#ECEEF2] dark:bg-[#191B1F]"
+          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#252830] bg-[#ECEEF2] dark:bg-[#17191D]"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               <div className="lg:col-span-5 flex flex-col gap-5">
-                <div className="deck-panel rounded-xl p-2.5">
-                  <div className="group aspect-square w-full rounded-lg overflow-hidden bg-[#DCE0E6] dark:bg-[#121316] border border-[#C5CBD4] dark:border-[#2C3039]">
+                <div className="deck-panel rounded-xl p-3">
+                  <div className="group aspect-square w-full rounded-lg overflow-hidden bg-[#DCE0E6] dark:bg-[#0F1013] border border-[#C5CBD4] dark:border-[#2C3039]">
                     {portraitImgError ? (
                       <div className="w-full h-full bg-[#ECEEF2] dark:bg-[#1C1E23] flex items-center justify-center">
                         <span className="font-display text-4xl font-bold text-[#14161B] dark:text-[#F1F2F4]">
@@ -170,13 +186,16 @@ export default function App() {
                 </div>
 
                 <div className="deck-well rounded-xl px-5 py-4 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-mono text-[#525866] dark:text-[#8C929E]">
-                      Basis Kerja
-                    </p>
-                    <p className="font-display text-base font-bold text-[#14161B] dark:text-[#F1F2F4] mt-0.5">
-                      {DEVELOPER_PROFILE.location}
-                    </p>
+                  <div className="flex items-center gap-3">
+                    <span className="led-orange shrink-0" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-mono text-[#525866] dark:text-[#8C929E]">
+                        Basis Kerja
+                      </p>
+                      <p className="font-display text-base font-bold text-[#14161B] dark:text-[#F1F2F4] mt-0.5">
+                        {DEVELOPER_PROFILE.location}
+                      </p>
+                    </div>
                   </div>
                   <span className="text-xs font-mono text-[#434854] dark:text-[#B0B5C0]">
                     Remote · Hybrid
@@ -186,7 +205,10 @@ export default function App() {
 
               <div className="lg:col-span-7 flex flex-col justify-between gap-6">
                 <div className="deck-panel rounded-xl p-7 sm:p-10 space-y-5">
-                  <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF7A40]">
+                  <span className="deck-bolt absolute top-3.5 left-3.5" aria-hidden="true" />
+                  <span className="deck-bolt absolute top-3.5 right-3.5" aria-hidden="true" />
+
+                  <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF7A40] pt-1">
                     01. Tentang Saya
                   </p>
                   <h2 className="text-3xl sm:text-4xl font-bold leading-[1.08] tracking-tight text-[#14161B] dark:text-[#F1F2F4]">
@@ -232,7 +254,7 @@ export default function App() {
         {/* Keahlian & Teknologi */}
         <section
           id="keahlian"
-          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#262932] bg-[#E6E8EC] dark:bg-[#16171A]"
+          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#252830] bg-[#E6E8EC] dark:bg-[#141518]"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -280,7 +302,7 @@ export default function App() {
         {/* Daftar Proyek */}
         <section
           id="proyek"
-          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#262932] bg-[#ECEEF2] dark:bg-[#191B1F]"
+          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#252830] bg-[#ECEEF2] dark:bg-[#17191D]"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -297,7 +319,7 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Physical Hardware Selector Keybank */}
+              {/* Tactile Hardware Selector Keybank */}
               <div
                 role="tablist"
                 aria-label="Filter kategori proyek"
@@ -320,7 +342,7 @@ export default function App() {
                     >
                       <span
                         className={
-                          isActive ? 'w-1.5 h-1.5 rounded-full bg-[#111214]/80' : 'led-off'
+                          isActive ? 'w-1.5 h-1.5 rounded-full bg-[#111214]/85' : 'led-off'
                         }
                         aria-hidden="true"
                       />
@@ -356,7 +378,7 @@ export default function App() {
                             </span>
                             <span className="tabular-nums">{project.year}</span>
                           </p>
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-[5px] bg-[#E2E5EB] dark:bg-[#292C34] border border-[#C0C6D0] dark:border-[#3B404C] text-[#14161B] dark:text-[#D2D6DE] group-hover:bg-[#FF5E1A] group-hover:border-[#C9410C] dark:group-hover:border-[#FF8A57] group-hover:text-[#111214] transition-colors shrink-0">
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-[5px] bg-[#E2E5EB] dark:bg-[#292C34] border border-[#C0C6D0] dark:border-[#3B404C] text-[#14161B] dark:text-[#D2D6DE] group-hover:bg-[#FF5E1A] group-hover:border-[#C9410C] dark:group-hover:border-[#FF9466] group-hover:text-[#111214] transition-colors shrink-0">
                             <ArrowUpRight className="w-4 h-4" />
                           </span>
                         </div>
@@ -384,7 +406,7 @@ export default function App() {
         {/* Pengalaman Kerja */}
         <section
           id="pengalaman"
-          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#262932] bg-[#E6E8EC] dark:bg-[#16171A]"
+          className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#252830] bg-[#E6E8EC] dark:bg-[#141518]"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-10">
             <div className="max-w-2xl space-y-2.5">
@@ -400,7 +422,7 @@ export default function App() {
               {EXPERIENCES.map((exp, idx) => (
                 <div
                   key={`${exp.company}-${exp.period}`}
-                  className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 hover:bg-white/60 dark:hover:bg-[#23262D]/70 transition-colors"
+                  className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 hover:bg-white/60 dark:hover:bg-[#22252C]/70 transition-colors"
                 >
                   <div className="lg:col-span-3 space-y-1.5">
                     <div className="flex items-center gap-2.5">
@@ -453,7 +475,7 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <footer className="border-t border-[#C5CBD4] dark:border-[#2A2D35] bg-[#DDE0E6] dark:bg-[#121316] py-9">
+      <footer className="border-t border-[#C5CBD4] dark:border-[#2A2D35] bg-[#DDE0E6] dark:bg-[#101114] py-9">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-xs sm:text-sm font-mono text-[#4F5563] dark:text-[#8C929E]">
             © {new Date().getFullYear()} {DEVELOPER_PROFILE.name}. Seluruh hak cipta dilindungi.

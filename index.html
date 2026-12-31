@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('portfolio_theme') || 'system';
+          var saved = localStorage.getItem('portfolio_theme') || 'dark';
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = saved === 'dark' || (saved === 'system' && prefersDark);
           document.documentElement.classList.toggle('dark', isDark);
@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#E6E8EC] dark:bg-[#16171A] text-[#14161B] dark:text-[#F1F2F4] antialiased selection:bg-[#FF5E1A] selection:text-[#111214]">
+  <body class="bg-[#E6E8EC] dark:bg-[#141518] text-[#14161B] dark:text-[#F1F2F4] antialiased selection:bg-[#FF5E1A] selection:text-[#111214]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

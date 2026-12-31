@@ -12,53 +12,55 @@
   --canvas-bg: #E6E8EC;
   --ink-primary: #14161B;
   --panel-top: #F7F8FA;
-  --panel-bottom: #EFF1F4;
-  --panel-border: #C5CBD4;
+  --panel-bottom: #ECEFF3;
+  --panel-border: #C3C9D3;
   --panel-inset: rgba(255, 255, 255, 0.92);
   --panel-shadow: rgba(17, 19, 24, 0.14);
   --well-bg: #DCE0E6;
   --well-border: #BFC6D1;
   --well-inset: rgba(17, 19, 24, 0.11);
   --well-rim: rgba(255, 255, 255, 0.8);
-  --card-skirt: #B6BDC9;
-  --card-hover-border: #8B93A3;
+  --card-skirt: #B3BAC6;
+  --card-hover-border: #8790A0;
   --key-top: #FFFFFF;
-  --key-bottom: #ECEDF1;
+  --key-bottom: #EBEDF1;
   --key-hover-top: #FFFFFF;
   --key-hover-bottom: #F5F6F8;
-  --key-border: #B8BFC9;
-  --key-hover-border: #868E9C;
-  --key-skirt: #969DAA;
+  --key-border: #B5BCC7;
+  --key-hover-border: #848D9B;
+  --key-skirt: #949BA8;
   --key-inset: rgba(255, 255, 255, 0.95);
-  --led-off-bg: #AAB1BC;
+  --led-off-bg: #A7AEBA;
+  --bolt-bg: #C5CBD4;
   --grain-opacity: 0.025;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas-bg: #16171A;
+  --canvas-bg: #141518;
   --ink-primary: #F1F2F4;
-  --panel-top: #222429;
-  --panel-bottom: #1C1E23;
-  --panel-border: #32363F;
-  --panel-inset: rgba(255, 255, 255, 0.06);
-  --panel-shadow: rgba(0, 0, 0, 0.85);
-  --well-bg: #121316;
-  --well-border: #2A2D35;
-  --well-inset: rgba(0, 0, 0, 0.55);
-  --well-rim: rgba(255, 255, 255, 0.04);
-  --card-skirt: #0D0E10;
-  --card-hover-border: #555A66;
-  --key-top: #2E3139;
-  --key-bottom: #24272E;
+  --panel-top: #202227;
+  --panel-bottom: #1A1C21;
+  --panel-border: #31353E;
+  --panel-inset: rgba(255, 255, 255, 0.065);
+  --panel-shadow: rgba(0, 0, 0, 0.88);
+  --well-bg: #0F1013;
+  --well-border: #282B33;
+  --well-inset: rgba(0, 0, 0, 0.62);
+  --well-rim: rgba(255, 255, 255, 0.045);
+  --card-skirt: #0B0C0E;
+  --card-hover-border: #555B68;
+  --key-top: #2D3038;
+  --key-bottom: #23262C;
   --key-hover-top: #353942;
-  --key-hover-bottom: #292C34;
+  --key-hover-bottom: #292C33;
   --key-border: #3E434E;
-  --key-hover-border: #636978;
-  --key-skirt: #0B0C0E;
+  --key-hover-border: #666C7A;
+  --key-skirt: #0A0B0D;
   --key-inset: rgba(255, 255, 255, 0.14);
-  --led-off-bg: #3A3E48;
-  --grain-opacity: 0.032;
+  --led-off-bg: #363A44;
+  --bolt-bg: #2E323B;
+  --grain-opacity: 0.036;
 }
 
 @layer base {
@@ -81,7 +83,7 @@
     color: var(--ink-primary);
   }
 
-  /* Subtle anodized aluminum / charcoal chassis grain */
+  /* Subtle anodized brushed grain */
   body::before {
     content: "";
     position: fixed;
@@ -89,7 +91,7 @@
     z-index: 60;
     pointer-events: none;
     opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -97,13 +99,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Machined panel module */
+/* Machined cockpit module panel */
 .deck-panel {
+  position: relative;
   background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
   border: 1px solid var(--panel-border);
   box-shadow:
     inset 0 1px 0 var(--panel-inset),
-    0 12px 26px -18px var(--panel-shadow);
+    0 14px 30px -18px var(--panel-shadow);
 }
 
 /* Recessed instrument display well */
@@ -111,8 +114,17 @@
   background-color: var(--well-bg);
   border: 1px solid var(--well-border);
   box-shadow:
-    inset 0 2px 5px var(--well-inset),
+    inset 0 2px 6px var(--well-inset),
     0 1px 0 var(--well-rim);
+}
+
+/* Subtle machined chassis screw dot */
+.deck-bolt {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--bolt-bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Interactive hardware card */
@@ -122,10 +134,10 @@
   box-shadow:
     inset 0 1px 0 var(--panel-inset),
     0 4px 0 var(--card-skirt),
-    0 10px 20px -14px var(--panel-shadow);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    0 12px 24px -14px var(--panel-shadow);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .deck-card:hover {
@@ -134,7 +146,7 @@
   box-shadow:
     inset 0 1px 0 var(--panel-inset),
     0 6px 0 var(--card-skirt),
-    0 16px 26px -16px var(--panel-shadow);
+    0 18px 30px -16px var(--panel-shadow);
 }
 
 .deck-card:active {
@@ -144,7 +156,7 @@
     0 2px 0 var(--card-skirt);
 }
 
-/* Tactile neutral keycap button */
+/* Tactile physical keycap button */
 .synth-key {
   background: linear-gradient(180deg, var(--key-top) 0%, var(--key-bottom) 100%);
   border: 1px solid var(--key-border);
@@ -152,11 +164,11 @@
   box-shadow:
     inset 0 1px 0 var(--key-inset),
     0 3px 0 var(--key-skirt),
-    0 6px 12px -6px var(--panel-shadow);
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    background 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    0 6px 14px -6px var(--panel-shadow);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .synth-key:hover {
@@ -171,62 +183,81 @@
     0 1px 0 var(--key-skirt);
 }
 
-/* Tactile glowing orange hardware keycap */
+/* Tactile glowing signal-orange keycap */
 .synth-key-orange {
-  background: linear-gradient(180deg, #FF7033 0%, #F25414 100%);
+  background: linear-gradient(180deg, #FF7336 0%, #EE5010 100%);
   border: 1px solid #C9410C;
   color: #111214;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 3px 0 #8F2C06,
-    0 8px 18px -6px rgba(242, 84, 20, 0.45);
-  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 3px 0 #892904,
+    0 8px 20px -6px rgba(255, 94, 26, 0.55);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark .synth-key-orange {
-  border-color: #FF8A57;
+  border-color: #FF9466;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 3px 0 #8F2C06,
-    0 8px 20px -6px rgba(255, 94, 26, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 3px 0 #892904,
+    0 10px 24px -5px rgba(255, 94, 26, 0.65);
 }
 
 .synth-key-orange:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.44),
-    0 3px 0 #8F2C06,
-    0 10px 24px -4px rgba(255, 94, 26, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 3px 0 #892904,
+    0 12px 28px -4px rgba(255, 94, 26, 0.78);
 }
 
 .synth-key-orange:active {
   transform: translateY(2px);
   box-shadow:
-    inset 0 2px 3px rgba(0, 0, 0, 0.22),
-    0 1px 0 #8F2C06,
-    0 4px 12px -4px rgba(255, 94, 26, 0.42);
+    inset 0 2px 3px rgba(0, 0, 0, 0.24),
+    0 1px 0 #892904,
+    0 4px 12px -4px rgba(255, 94, 26, 0.45);
 }
 
-/* Physical orange LED indicator (used purposefully for active/selected controls) */
+/* Warm amber-orange physical LED lamp (active/selected states only) */
 .led-orange {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 9999px;
-  background-color: #FF5E1A;
-  box-shadow: 0 0 7px rgba(255, 94, 26, 0.78), inset 0 1px 1px rgba(255, 224, 194, 0.85);
+  background-color: #FF6420;
+  box-shadow:
+    0 0 9px rgba(255, 94, 26, 0.95),
+    0 0 3px rgba(255, 160, 100, 0.9),
+    inset 0 1px 1px rgba(255, 232, 208, 0.9);
 }
 
 .led-off {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 9999px;
   background-color: var(--led-off-bg);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
-/* Subtle precision hairline underline on nav links */
+/* Segmented bar readout ticks */
+.tick-on {
+  height: 10px;
+  width: 4px;
+  border-radius: 1px;
+  background-color: #FF6420;
+  box-shadow: 0 0 6px rgba(255, 94, 26, 0.65);
+}
+
+.tick-off {
+  height: 10px;
+  width: 4px;
+  border-radius: 1px;
+  background-color: var(--led-off-bg);
+}
+
+/* Precision hairline underline on nav links */
 .deck-nav-link {
   position: relative;
 }
@@ -239,7 +270,7 @@
   bottom: -6px;
   height: 2px;
   background-color: #FF5E1A;
-  box-shadow: 0 0 6px rgba(255, 94, 26, 0.5);
+  box-shadow: 0 0 8px rgba(255, 94, 26, 0.65);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -250,12 +281,12 @@
   transform: scaleX(1);
 }
 
-/* Form input recessed well */
+/* Recessed input well */
 .deck-input {
   background-color: var(--well-bg);
   border: 1px solid var(--well-border);
   color: var(--ink-primary);
-  box-shadow: inset 0 2px 4px var(--well-inset);
+  box-shadow: inset 0 2px 5px var(--well-inset);
   transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -267,7 +298,7 @@
   border-color: #FF5E1A;
   box-shadow:
     inset 0 2px 4px var(--well-inset),
-    0 0 0 2px rgba(255, 94, 26, 0.28);
+    0 0 0 2px rgba(255, 94, 26, 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

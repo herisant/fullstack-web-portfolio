@@ -12,8 +12,8 @@ function applyTheme(preference: ThemePreference) {
 }
 
 const OPTIONS: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
-  { value: 'light', label: 'Terang', Icon: Sun },
   { value: 'dark', label: 'Gelap', Icon: Moon },
+  { value: 'light', label: 'Terang', Icon: Sun },
   { value: 'system', label: 'Sistem', Icon: Monitor },
 ];
 
@@ -27,7 +27,7 @@ export function ThemeSwitch() {
     } catch {
       // ignore storage error
     }
-    return 'system';
+    return 'dark';
   });
 
   useEffect(() => {

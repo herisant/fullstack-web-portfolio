@@ -27,7 +27,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#14161B]/55 dark:bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#14161B]/55 dark:bg-black/78 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
@@ -71,7 +71,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <p className="text-base text-[#434854] dark:text-[#B0B5C0]">{project.subtitle}</p>
           </div>
 
-          <div className="rounded-lg overflow-hidden border border-[#C5CBD4] dark:border-[#343841] bg-[#DCE0E6] dark:bg-[#121316]">
+          <div className="rounded-lg overflow-hidden border border-[#C5CBD4] dark:border-[#343841] bg-[#DCE0E6] dark:bg-[#0F1013]">
             <ProjectVisual project={project} aspectClass="aspect-[16/10]" className="border-b-0" />
           </div>
 
@@ -119,7 +119,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          <div className="p-5 rounded-lg bg-[#FFF1EA] dark:bg-[#231914] border border-[#FF5E1A]/45">
+          <div className="p-5 rounded-lg bg-[#FFF1EA] dark:bg-[#231813] border border-[#FF5E1A]/45">
             <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF8A57] mb-1.5">
               Hasil Utama
             </p>
