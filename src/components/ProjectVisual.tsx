@@ -11,13 +11,13 @@ interface ProjectVisualProps {
 function GatewayDiagram({ title }: { title: string }) {
   return (
     <div
-      className="relative w-full h-full bg-[#111318] text-white flex flex-col justify-between p-6 md:p-8 overflow-hidden select-none"
+      className="relative w-full h-full bg-[#111111] text-[#F4F4F0] flex flex-col justify-between p-6 md:p-8 overflow-hidden select-none"
       role="img"
       aria-label={`Diagram arsitektur layanan ${title}`}
     >
-      <div className="flex items-center justify-between text-xs font-mono text-[#A1A7B3]">
+      <div className="flex items-center justify-between text-xs font-mono text-[#A3A3A3]">
         <span>Arsitektur Webhook</span>
-        <span className="tabular-nums">HMAC-SHA256</span>
+        <span className="tabular-nums text-[#CCFF00]">HMAC-SHA256</span>
       </div>
 
       <svg
@@ -27,52 +27,52 @@ function GatewayDiagram({ title }: { title: string }) {
         xmlns="http://www.w3.org/2000/svg"
       >
         {/* Connection lines */}
-        <path d="M96 42 H152" stroke="#3B82F6" strokeWidth="1.5" />
-        <path d="M96 85 H152" stroke="#60A5FA" strokeWidth="1.5" />
-        <path d="M96 128 H152" stroke="#4B5563" strokeWidth="1.5" strokeDasharray="4 4" />
-        <path d="M256 85 H310" stroke="#3B82F6" strokeWidth="1.5" />
-        <path d="M204 114 V138 H310" stroke="#4B5563" strokeWidth="1.5" />
+        <path d="M96 42 H152" stroke="#CCFF00" strokeWidth="2" />
+        <path d="M96 85 H152" stroke="#F4F4F0" strokeWidth="2" />
+        <path d="M96 128 H152" stroke="#737373" strokeWidth="2" strokeDasharray="5 5" />
+        <path d="M256 85 H310" stroke="#CCFF00" strokeWidth="2" />
+        <path d="M204 116 V138 H310" stroke="#737373" strokeWidth="2" />
 
         {/* Left nodes */}
-        <rect x="12" y="24" width="84" height="36" rx="6" fill="#1A1F29" stroke="#2D3545" />
-        <text x="54" y="46" textAnchor="middle" fill="#E5E7EB" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <rect x="12" y="24" width="84" height="36" fill="#1C1C1C" stroke="#F4F4F0" strokeWidth="1.5" />
+        <text x="54" y="46" textAnchor="middle" fill="#F4F4F0" fontSize="11" fontFamily="JetBrains Mono, monospace">
           Pay In
         </text>
 
-        <rect x="12" y="67" width="84" height="36" rx="6" fill="#1A1F29" stroke="#2D3545" />
-        <text x="54" y="89" textAnchor="middle" fill="#E5E7EB" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <rect x="12" y="67" width="84" height="36" fill="#1C1C1C" stroke="#F4F4F0" strokeWidth="1.5" />
+        <text x="54" y="89" textAnchor="middle" fill="#F4F4F0" fontSize="11" fontFamily="JetBrains Mono, monospace">
           Callback
         </text>
 
-        <rect x="12" y="110" width="84" height="36" rx="6" fill="#1A1F29" stroke="#2D3545" />
-        <text x="54" y="132" textAnchor="middle" fill="#9CA3AF" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <rect x="12" y="110" width="84" height="36" fill="#1C1C1C" stroke="#737373" strokeWidth="1.5" />
+        <text x="54" y="132" textAnchor="middle" fill="#D4D4D4" fontSize="11" fontFamily="JetBrains Mono, monospace">
           Retry Q
         </text>
 
         {/* Center gateway */}
-        <rect x="152" y="46" width="104" height="70" rx="8" fill="#1D4ED8" fillOpacity="0.18" stroke="#3B82F6" strokeWidth="1.5" />
-        <text x="204" y="76" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+        <rect x="152" y="46" width="104" height="70" fill="#CCFF00" stroke="#F4F4F0" strokeWidth="2" />
+        <text x="204" y="76" textAnchor="middle" fill="#111111" fontSize="12" fontWeight="700" fontFamily="Syne, sans-serif">
           ArusKas
         </text>
-        <text x="204" y="95" textAnchor="middle" fill="#93C5FD" fontSize="10" fontFamily="JetBrains Mono, monospace">
+        <text x="204" y="95" textAnchor="middle" fill="#111111" fontSize="10" fontFamily="JetBrains Mono, monospace">
           Idempotent
         </text>
 
         {/* Right nodes */}
-        <rect x="310" y="62" width="98" height="46" rx="6" fill="#1A1F29" stroke="#2D3545" />
-        <text x="359" y="89" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <rect x="310" y="62" width="98" height="46" fill="#1C1C1C" stroke="#F4F4F0" strokeWidth="1.5" />
+        <text x="359" y="89" textAnchor="middle" fill="#F4F4F0" fontSize="11" fontFamily="JetBrains Mono, monospace">
           PostgreSQL
         </text>
 
-        <rect x="310" y="120" width="98" height="36" rx="6" fill="#1A1F29" stroke="#2D3545" />
-        <text x="359" y="142" textAnchor="middle" fill="#9CA3AF" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <rect x="310" y="120" width="98" height="36" fill="#1C1C1C" stroke="#737373" strokeWidth="1.5" />
+        <text x="359" y="142" textAnchor="middle" fill="#D4D4D4" fontSize="11" fontFamily="JetBrains Mono, monospace">
           Audit Log
         </text>
       </svg>
 
-      <div className="flex items-center justify-between text-xs text-[#A1A7B3] pt-3 border-t border-white/10">
+      <div className="flex items-center justify-between text-xs text-[#D4D4D4] pt-3 border-t border-white/20">
         <span>Go · Redis Queue</span>
-        <span className="font-mono tabular-nums text-white/90">99,98% Delivery</span>
+        <span className="font-mono tabular-nums text-[#CCFF00]">99,98% Delivery</span>
       </div>
     </div>
   );
@@ -81,13 +81,13 @@ function GatewayDiagram({ title }: { title: string }) {
 function RealtimeDiagram({ title }: { title: string }) {
   return (
     <div
-      className="relative w-full h-full bg-[#F1F3F6] text-[#111318] flex flex-col justify-between p-6 md:p-8 overflow-hidden select-none"
+      className="relative w-full h-full bg-[#F4F4F0] text-[#111111] flex flex-col justify-between p-6 md:p-8 overflow-hidden select-none"
       role="img"
       aria-label={`Diagram sinkronisasi real-time ${title}`}
     >
-      <div className="flex items-center justify-between text-xs font-mono text-[#525866]">
+      <div className="flex items-center justify-between text-xs font-mono text-[#444444]">
         <span>Sinkronisasi CRDT</span>
-        <span className="tabular-nums">WebSocket</span>
+        <span className="tabular-nums font-semibold text-[#111111]">WebSocket</span>
       </div>
 
       <svg
@@ -96,37 +96,41 @@ function RealtimeDiagram({ title }: { title: string }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect x="20" y="18" width="170" height="134" rx="8" fill="#FFFFFF" stroke="#D4D8E1" />
-        <rect x="36" y="36" width="84" height="8" rx="4" fill="#111318" />
-        <rect x="36" y="56" width="136" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="36" y="70" width="122" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="36" y="92" width="136" height="6" rx="3" fill="#1D4ED8" fillOpacity="0.25" />
-        <rect x="36" y="106" width="96" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="36" y="128" width="52" height="10" rx="4" fill="#EEF2FF" />
-        <text x="62" y="136" textAnchor="middle" fill="#1D4ED8" fontSize="8" fontFamily="JetBrains Mono, monospace">
+        {/* Client A */}
+        <rect x="20" y="18" width="170" height="134" fill="#111111" transform="translate(4, 4)" />
+        <rect x="20" y="18" width="170" height="134" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <rect x="36" y="36" width="84" height="8" fill="#111111" />
+        <rect x="36" y="56" width="136" height="6" fill="#D4D4D4" />
+        <rect x="36" y="70" width="122" height="6" fill="#D4D4D4" />
+        <rect x="36" y="90" width="136" height="10" fill="#CCFF00" />
+        <rect x="36" y="108" width="96" height="6" fill="#D4D4D4" />
+        <rect x="36" y="126" width="54" height="14" fill="#111111" />
+        <text x="63" y="136" textAnchor="middle" fill="#CCFF00" fontSize="8" fontFamily="JetBrains Mono, monospace">
           Klien A
         </text>
 
-        <path d="M196 68 H224" stroke="#1D4ED8" strokeWidth="1.5" />
-        <path d="M224 102 H196" stroke="#111318" strokeWidth="1.5" strokeDasharray="3 3" />
-        <circle cx="210" cy="85" r="9" fill="#1D4ED8" />
-        <path d="M206 85 H214 M210 81 V89" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M194 68 H226" stroke="#111111" strokeWidth="2" />
+        <path d="M226 102 H194" stroke="#111111" strokeWidth="2" strokeDasharray="4 4" />
+        <rect x="200" y="75" width="20" height="20" fill="#CCFF00" stroke="#111111" strokeWidth="2" />
+        <path d="M206 85 H214 M210 81 V89" stroke="#111111" strokeWidth="2" />
 
-        <rect x="230" y="18" width="170" height="134" rx="8" fill="#FFFFFF" stroke="#D4D8E1" />
-        <rect x="246" y="36" width="96" height="8" rx="4" fill="#111318" />
-        <rect x="246" y="56" width="136" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="246" y="70" width="110" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="246" y="92" width="136" height="6" rx="3" fill="#1D4ED8" fillOpacity="0.25" />
-        <rect x="246" y="106" width="118" height="6" rx="3" fill="#CBD5E1" />
-        <rect x="246" y="128" width="52" height="10" rx="4" fill="#F1F5F9" />
-        <text x="272" y="136" textAnchor="middle" fill="#334155" fontSize="8" fontFamily="JetBrains Mono, monospace">
+        {/* Client B */}
+        <rect x="230" y="18" width="170" height="134" fill="#111111" transform="translate(4, 4)" />
+        <rect x="230" y="18" width="170" height="134" fill="#FFFFFF" stroke="#111111" strokeWidth="2" />
+        <rect x="246" y="36" width="96" height="8" fill="#111111" />
+        <rect x="246" y="56" width="136" height="6" fill="#D4D4D4" />
+        <rect x="246" y="70" width="110" height="6" fill="#D4D4D4" />
+        <rect x="246" y="90" width="136" height="10" fill="#CCFF00" />
+        <rect x="246" y="108" width="118" height="6" fill="#D4D4D4" />
+        <rect x="246" y="126" width="54" height="14" fill="#F4F4F0" stroke="#111111" strokeWidth="1.5" />
+        <text x="273" y="136" textAnchor="middle" fill="#111111" fontSize="8" fontFamily="JetBrains Mono, monospace">
           Klien B
         </text>
       </svg>
 
-      <div className="flex items-center justify-between text-xs text-[#525866] pt-3 border-t border-[#D4D8E1]">
+      <div className="flex items-center justify-between text-xs text-[#444444] pt-3 border-t-2 border-[#111111]">
         <span>Node.js · IndexedDB</span>
-        <span className="font-mono tabular-nums text-[#111318]">&lt; 90ms Latency</span>
+        <span className="font-mono tabular-nums font-semibold text-[#111111]">&lt; 90ms Latency</span>
       </div>
     </div>
   );
@@ -141,7 +145,7 @@ export function ProjectVisual({
 
   if (project.diagramType === 'gateway') {
     return (
-      <div className={`w-full ${aspectClass} overflow-hidden rounded-xl bg-[#111318] ${className}`}>
+      <div className={`w-full ${aspectClass} overflow-hidden bg-[#111111] border-b-2 border-[#111111] ${className}`}>
         <GatewayDiagram title={project.title} />
       </div>
     );
@@ -149,7 +153,7 @@ export function ProjectVisual({
 
   if (project.diagramType === 'realtime') {
     return (
-      <div className={`w-full ${aspectClass} overflow-hidden rounded-xl bg-[#F1F3F6] ${className}`}>
+      <div className={`w-full ${aspectClass} overflow-hidden bg-[#F4F4F0] border-b-2 border-[#111111] ${className}`}>
         <RealtimeDiagram title={project.title} />
       </div>
     );
@@ -158,23 +162,23 @@ export function ProjectVisual({
   if (!project.image || failed) {
     return (
       <div
-        className={`w-full ${aspectClass} overflow-hidden rounded-xl bg-gradient-to-br from-[#ECEEF2] to-[#DFE3EB] flex flex-col items-center justify-center p-6 text-center ${className}`}
+        className={`w-full ${aspectClass} overflow-hidden bg-[#E9E9E2] border-b-2 border-[#111111] flex flex-col items-center justify-center p-6 text-center ${className}`}
       >
-        <Code2 className="w-8 h-8 text-[#525866] mb-3" />
-        <p className="font-display text-lg font-semibold text-[#111318]">{project.title}</p>
-        <p className="text-xs text-[#525866] mt-1">{project.subtitle}</p>
+        <Code2 className="w-8 h-8 text-[#111111] mb-3" />
+        <p className="font-display text-lg font-bold text-[#111111]">{project.title}</p>
+        <p className="text-xs text-[#444444] mt-1">{project.subtitle}</p>
       </div>
     );
   }
 
   return (
-    <div className={`w-full ${aspectClass} overflow-hidden rounded-xl bg-[#ECEEF2] ${className}`}>
+    <div className={`w-full ${aspectClass} overflow-hidden bg-[#E9E9E2] border-b-2 border-[#111111] ${className}`}>
       <img
         src={project.image}
         alt={project.imageAlt ?? `Pratinjau proyek ${project.title}`}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
       />
     </div>
   );
