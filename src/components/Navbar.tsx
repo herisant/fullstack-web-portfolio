@@ -24,14 +24,14 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#16171A]/94 backdrop-blur-md border-[#30343D]'
-          : 'bg-[#16171A] border-[#252830]'
+          ? 'bg-[#E6E8EC]/94 dark:bg-[#16171A]/94 backdrop-blur-md border-[#C2C8D2] dark:border-[#30343D]'
+          : 'bg-[#E6E8EC] dark:bg-[#16171A] border-[#D0D5DE] dark:border-[#252830]'
       }`}
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-8">
         <a
           href="#beranda"
-          className="font-display text-[17px] sm:text-lg font-bold tracking-tight text-[#F1F2F4] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
+          className="font-display text-[17px] sm:text-lg font-bold tracking-tight text-[#14161B] dark:text-[#F1F2F4] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
         >
           {DEVELOPER_PROFILE.name}
         </a>
@@ -41,7 +41,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="deck-nav-link text-sm font-medium text-[#B0B5C0] hover:text-[#F1F2F4] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
+              className="deck-nav-link text-sm font-medium text-[#434854] dark:text-[#B0B5C0] hover:text-[#14161B] dark:hover:text-[#F1F2F4] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5E1A] rounded-sm"
             >
               {link.label}
             </a>
@@ -69,14 +69,14 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-[#2E323B] bg-[#1A1C21]">
+        <div className="md:hidden border-t border-[#C5CBD4] dark:border-[#2E323B] bg-[#F2F3F6] dark:bg-[#1A1C21]">
           <nav aria-label="Navigasi seluler" className="mx-auto max-w-[1280px] px-5 py-4 flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3.5 text-base font-semibold text-[#F1F2F4] border-b border-[#2A2D35] last:border-b-0 whitespace-nowrap"
+                className="py-3.5 text-base font-semibold text-[#14161B] dark:text-[#F1F2F4] border-b border-[#D5DAE2] dark:border-[#2A2D35] last:border-b-0 whitespace-nowrap"
               >
                 {link.label}
               </a>

@@ -117,17 +117,22 @@ export function ContactSection() {
   };
 
   return (
-    <section id="kontak" className="py-20 md:py-24 border-t border-[#2A2D35] bg-[#16171A]">
+    <section
+      id="kontak"
+      className="py-20 md:py-24 border-t border-[#C9CFD9] dark:border-[#2A2D35] bg-[#E6E8EC] dark:bg-[#16171A]"
+    >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Contact specification module */}
           <div className="lg:col-span-5 deck-panel rounded-xl p-7 sm:p-9 flex flex-col justify-between gap-10">
             <div className="space-y-4">
-              <p className="text-xs font-mono text-[#FF7A40]">05. Kontak &amp; Kolaborasi</p>
-              <h2 className="text-3xl sm:text-4xl font-bold leading-[1.08] tracking-tight text-[#F1F2F4]">
+              <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF7A40]">
+                05. Kontak &amp; Kolaborasi
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold leading-[1.08] tracking-tight text-[#14161B] dark:text-[#F1F2F4]">
                 Mari diskusikan proyek web Anda berikutnya.
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#B0B5C0]">
+              <p className="text-[15px] leading-relaxed text-[#434854] dark:text-[#B0B5C0]">
                 Baik Anda sedang merancang produk baru dari nol, merapikan sistem yang sudah
                 berjalan, maupun mencari rekan developer fullstack untuk tim Anda — kirim pesan
                 melalui panel di samping.
@@ -136,11 +141,13 @@ export function ContactSection() {
 
             <div className="deck-well rounded-lg p-5 space-y-5">
               <div>
-                <p className="text-xs font-mono text-[#8C929E] mb-2">Email Langsung</p>
+                <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E] mb-2">
+                  Email Langsung
+                </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${DEVELOPER_PROFILE.email}`}
-                    className="text-sm sm:text-base font-semibold text-[#F1F2F4] hover:text-[#FF7A40] transition-colors break-all"
+                    className="text-sm sm:text-base font-semibold text-[#14161B] dark:text-[#F1F2F4] hover:text-[#C93E00] dark:hover:text-[#FF7A40] transition-colors break-all"
                   >
                     {DEVELOPER_PROFILE.email}
                   </a>
@@ -150,26 +157,34 @@ export function ContactSection() {
                     className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-[5px] synth-key whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5E1A]"
                   >
                     <span className={copied ? 'led-orange' : 'led-off'} aria-hidden="true" />
-                    {copied ? <Check className="w-3.5 h-3.5 text-[#FF7A40]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-[#C93E00] dark:text-[#FF7A40]" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
                     {copied ? 'Tersalin' : 'Salin'}
                   </button>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#262932]">
-                <p className="text-xs font-mono text-[#8C929E] mb-1">Lokasi &amp; Ketersediaan</p>
-                <p className="text-sm font-semibold text-[#F1F2F4]">{DEVELOPER_PROFILE.location}</p>
-                <p className="text-xs sm:text-sm text-[#9AA0AC] mt-1">
+              <div className="pt-4 border-t border-[#C4CAD4] dark:border-[#262932]">
+                <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E] mb-1">
+                  Lokasi &amp; Ketersediaan
+                </p>
+                <p className="text-sm font-semibold text-[#14161B] dark:text-[#F1F2F4]">
+                  {DEVELOPER_PROFILE.location}
+                </p>
+                <p className="text-xs sm:text-sm text-[#4F5563] dark:text-[#9AA0AC] mt-1">
                   {DEVELOPER_PROFILE.availability}
                 </p>
               </div>
 
-              <div className="flex items-center gap-6 pt-3 border-t border-[#262932]">
+              <div className="flex items-center gap-6 pt-3 border-t border-[#C4CAD4] dark:border-[#262932]">
                 <a
                   href={DEVELOPER_PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F1F2F4] hover:text-[#FF7A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14161B] dark:text-[#F1F2F4] hover:text-[#C93E00] dark:hover:text-[#FF7A40] transition-colors"
                 >
                   GitHub
                   <ArrowUpRight className="w-4 h-4" />
@@ -178,7 +193,7 @@ export function ContactSection() {
                   href={DEVELOPER_PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F1F2F4] hover:text-[#FF7A40] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14161B] dark:text-[#F1F2F4] hover:text-[#C93E00] dark:hover:text-[#FF7A40] transition-colors"
                 >
                   LinkedIn
                   <ArrowUpRight className="w-4 h-4" />
@@ -196,7 +211,10 @@ export function ContactSection() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
-                  <label htmlFor="contact-name" className="block text-xs font-mono text-[#B0B5C0]">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-mono text-[#434854] dark:text-[#B0B5C0]"
+                  >
                     Nama Lengkap
                   </label>
                   <input
@@ -205,12 +223,15 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Contoh: Nadia Kusuma"
-                    className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#666C78] deck-input"
+                    className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#6B7280] dark:placeholder:text-[#666C78] deck-input"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="contact-email" className="block text-xs font-mono text-[#B0B5C0]">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-mono text-[#434854] dark:text-[#B0B5C0]"
+                  >
                     Alamat Email
                   </label>
                   <input
@@ -219,13 +240,16 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@perusahaan.com"
-                    className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#666C78] deck-input"
+                    className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#6B7280] dark:placeholder:text-[#666C78] deck-input"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-type" className="block text-xs font-mono text-[#B0B5C0]">
+                <label
+                  htmlFor="contact-type"
+                  className="block text-xs font-mono text-[#434854] dark:text-[#B0B5C0]"
+                >
                   Jenis Kebutuhan
                 </label>
                 <select
@@ -235,7 +259,11 @@ export function ContactSection() {
                   className="w-full px-4 py-3 text-[15px] rounded-[6px] deck-input"
                 >
                   {PROJECT_TYPES.map((type) => (
-                    <option key={type} value={type} className="bg-[#1C1E23] text-[#F1F2F4]">
+                    <option
+                      key={type}
+                      value={type}
+                      className="bg-white dark:bg-[#1C1E23] text-[#14161B] dark:text-[#F1F2F4]"
+                    >
                       {type}
                     </option>
                   ))}
@@ -243,7 +271,10 @@ export function ContactSection() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="block text-xs font-mono text-[#B0B5C0]">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-xs font-mono text-[#434854] dark:text-[#B0B5C0]"
+                >
                   Ceritakan Proyek Anda
                 </label>
                 <textarea
@@ -252,14 +283,14 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Jelaskan singkat tujuan produk, estimasi waktu, atau tantangan teknis yang ingin diselesaikan."
-                  className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#666C78] deck-input resize-y min-h-[132px]"
+                  className="w-full px-4 py-3 text-[15px] rounded-[6px] placeholder:text-[#6B7280] dark:placeholder:text-[#666C78] deck-input resize-y min-h-[132px]"
                 />
               </div>
 
               {error && (
                 <p
                   role="alert"
-                  className="text-sm font-medium text-[#FFB4A2] bg-[#2C1814] border border-[#8F3524] rounded-[6px] px-4 py-2.5"
+                  className="text-sm font-medium text-[#991B1B] dark:text-[#FFB4A2] bg-[#FEE2E2] dark:bg-[#2C1814] border border-[#F87171] dark:border-[#8F3524] rounded-[6px] px-4 py-2.5"
                 >
                   {error}
                 </p>
@@ -268,7 +299,7 @@ export function ContactSection() {
               {submitted && (
                 <div
                   role="status"
-                  className="flex items-center gap-3 p-3.5 rounded-[6px] bg-[#231914] border border-[#FF5E1A]/50 text-sm text-[#F1F2F4]"
+                  className="flex items-center gap-3 p-3.5 rounded-[6px] bg-[#FFF1EA] dark:bg-[#231914] border border-[#FF5E1A]/50 text-sm text-[#14161B] dark:text-[#F1F2F4]"
                 >
                   <span className="led-orange shrink-0" aria-hidden="true" />
                   <span>
@@ -279,7 +310,7 @@ export function ContactSection() {
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <p className="text-xs font-mono text-[#8C929E]">
+                <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E]">
                   Tersimpan lokal sebagai demo formulir.
                 </p>
                 <button
@@ -296,16 +327,18 @@ export function ContactSection() {
               <div className="deck-panel rounded-xl p-6 space-y-3">
                 <div className="flex items-center gap-2.5">
                   <span className="led-orange" aria-hidden="true" />
-                  <h3 className="text-xs font-mono text-[#F1F2F4]">
+                  <h3 className="text-xs font-mono font-semibold text-[#14161B] dark:text-[#F1F2F4]">
                     Riwayat Pesan Terkirim ({history.length})
                   </h3>
                 </div>
-                <ul className="divide-y divide-[#2A2D35] border-t border-[#2A2D35]">
+                <ul className="divide-y divide-[#D2D7E0] dark:divide-[#2A2D35] border-t border-[#D2D7E0] dark:border-[#2A2D35]">
                   {history.map((item) => (
                     <li key={item.id} className="py-4 flex items-start justify-between gap-4">
                       <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA0AC]">
-                          <span className="font-semibold text-[#F1F2F4]">{item.name}</span>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5B616E] dark:text-[#9AA0AC]">
+                          <span className="font-semibold text-[#14161B] dark:text-[#F1F2F4]">
+                            {item.name}
+                          </span>
                           <span aria-hidden="true">·</span>
                           <span>{item.projectType}</span>
                           <span aria-hidden="true">·</span>
@@ -313,13 +346,15 @@ export function ContactSection() {
                             {formatDateId(item.createdAt)}
                           </span>
                         </div>
-                        <p className="text-sm text-[#B0B5C0] break-words">{item.message}</p>
+                        <p className="text-sm text-[#434854] dark:text-[#B0B5C0] break-words">
+                          {item.message}
+                        </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleDeleteHistory(item.id)}
                         aria-label={`Hapus pesan dari ${item.name}`}
-                        className="p-2 rounded-[5px] text-[#8C929E] hover:text-[#FFB4A2] hover:bg-[#2C1814] transition-colors shrink-0"
+                        className="p-2 rounded-[5px] text-[#5B616E] dark:text-[#8C929E] hover:text-[#991B1B] dark:hover:text-[#FFB4A2] hover:bg-[#FEE2E2] dark:hover:bg-[#2C1814] transition-colors shrink-0"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

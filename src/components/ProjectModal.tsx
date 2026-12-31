@@ -27,20 +27,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#14161B]/55 dark:bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto deck-panel rounded-xl border border-[#3E434E]"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto deck-panel rounded-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 sm:px-8 py-4 bg-[#191B20]/95 backdrop-blur-sm border-b border-[#30343D]">
-          <div className="flex items-center gap-2.5 text-xs font-mono text-[#9AA0AC] truncate">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 sm:px-8 py-4 bg-[#EFF1F4]/95 dark:bg-[#191B20]/95 backdrop-blur-sm border-b border-[#C5CBD4] dark:border-[#30343D]">
+          <div className="flex items-center gap-2.5 text-xs font-mono text-[#5B616E] dark:text-[#9AA0AC] truncate">
             <span className="led-orange shrink-0" aria-hidden="true" />
-            <span className="text-[#F1F2F4] font-medium">{project.category}</span>
+            <span className="text-[#14161B] dark:text-[#F1F2F4] font-semibold">
+              {project.category}
+            </span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{project.year}</span>
             <span aria-hidden="true" className="hidden sm:inline">
@@ -62,51 +64,71 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="space-y-2">
             <h2
               id="project-modal-title"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F1F2F4]"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#14161B] dark:text-[#F1F2F4]"
             >
               {project.title}
             </h2>
-            <p className="text-base text-[#B0B5C0]">{project.subtitle}</p>
+            <p className="text-base text-[#434854] dark:text-[#B0B5C0]">{project.subtitle}</p>
           </div>
 
-          <div className="rounded-lg overflow-hidden border border-[#343841] bg-[#121316]">
+          <div className="rounded-lg overflow-hidden border border-[#C5CBD4] dark:border-[#343841] bg-[#DCE0E6] dark:bg-[#121316]">
             <ProjectVisual project={project} aspectClass="aspect-[16/10]" className="border-b-0" />
           </div>
 
           <div className="deck-well rounded-lg p-5 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <p className="text-xs font-mono text-[#8C929E] mb-1">Peran</p>
-              <p className="text-sm font-semibold text-[#F1F2F4]">{project.role}</p>
+              <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E] mb-1">Peran</p>
+              <p className="text-sm font-semibold text-[#14161B] dark:text-[#F1F2F4]">
+                {project.role}
+              </p>
             </div>
             <div>
-              <p className="text-xs font-mono text-[#8C929E] mb-1">Klien / Konteks</p>
-              <p className="text-sm font-semibold text-[#F1F2F4]">{project.client}</p>
+              <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E] mb-1">
+                Klien / Konteks
+              </p>
+              <p className="text-sm font-semibold text-[#14161B] dark:text-[#F1F2F4]">
+                {project.client}
+              </p>
             </div>
             <div>
-              <p className="text-xs font-mono text-[#8C929E] mb-1">Teknologi Utama</p>
-              <p className="text-sm font-medium text-[#D2D6DE]">{project.stack.join(' · ')}</p>
+              <p className="text-xs font-mono text-[#5B616E] dark:text-[#8C929E] mb-1">
+                Teknologi Utama
+              </p>
+              <p className="text-sm font-medium text-[#2E333E] dark:text-[#D2D6DE]">
+                {project.stack.join(' · ')}
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-[#F1F2F4]">01. Tantangan</h3>
-              <p className="text-[15px] leading-relaxed text-[#B0B5C0]">{project.challenge}</p>
+              <h3 className="text-lg font-bold text-[#14161B] dark:text-[#F1F2F4]">
+                01. Tantangan
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#434854] dark:text-[#B0B5C0]">
+                {project.challenge}
+              </p>
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-[#F1F2F4]">02. Solusi Teknis</h3>
-              <p className="text-[15px] leading-relaxed text-[#B0B5C0]">{project.solution}</p>
+              <h3 className="text-lg font-bold text-[#14161B] dark:text-[#F1F2F4]">
+                02. Solusi Teknis
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#434854] dark:text-[#B0B5C0]">
+                {project.solution}
+              </p>
             </div>
           </div>
 
-          <div className="p-5 rounded-lg bg-[#231914] border border-[#FF5E1A]/45">
-            <p className="text-xs font-mono font-medium text-[#FF8A57] mb-1.5">Hasil Utama</p>
-            <p className="text-[15px] font-semibold text-[#F1F2F4] leading-relaxed">
+          <div className="p-5 rounded-lg bg-[#FFF1EA] dark:bg-[#231914] border border-[#FF5E1A]/45">
+            <p className="text-xs font-mono font-semibold text-[#C93E00] dark:text-[#FF8A57] mb-1.5">
+              Hasil Utama
+            </p>
+            <p className="text-[15px] font-semibold text-[#14161B] dark:text-[#F1F2F4] leading-relaxed">
               {project.outcome}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#2E323B]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#C5CBD4] dark:border-[#2E323B]">
             <div className="flex flex-wrap items-center gap-3 pt-4">
               <a
                 href={project.demoUrl}
@@ -130,7 +152,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-4 px-4 py-2 text-sm font-medium text-[#B0B5C0] hover:text-[#F1F2F4] transition-colors whitespace-nowrap"
+              className="mt-4 px-4 py-2 text-sm font-medium text-[#434854] dark:text-[#B0B5C0] hover:text-[#14161B] dark:hover:text-[#F1F2F4] transition-colors whitespace-nowrap"
             >
               Tutup
             </button>
