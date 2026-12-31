@@ -52,7 +52,7 @@ export const DEVELOPER_PROFILE = {
 };
 
 export const KEY_METRICS = [
-  { value: '5+ Tahun', label: 'Pengalaman Fullstack' },
+  { value: '12+ Tahun', label: 'Pengalaman Fullstack' },
   { value: '24+ Proyek', label: 'Aplikasi Web & API Dirilis' },
   { value: '99.9%', label: 'Rata-rata Uptime Produksi' },
   { value: '12 Klien', label: 'Startup & Korporasi' },
